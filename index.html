@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#164e63">
+  <meta name="description" content="Acceso rápido al registro de horas extra y días dobles.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <title>Control Laboral</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f1f5f9; color: #0f172a; }
+    header { position: sticky; top: 0; z-index: 2; background: #164e63; color: white; padding: max(14px, env(safe-area-inset-top)) 16px 14px; box-shadow: 0 2px 8px #0f172a22; }
+    .head { max-width: 760px; margin: auto; display: flex; align-items: center; gap: 12px; }
+    .mark { width: 42px; height: 42px; border-radius: 12px; background: #ffffff20; display: grid; place-items: center; font-size: 23px; }
+    h1 { font-size: 18px; line-height: 1.2; margin: 0; }
+    .sub { font-size: 12px; opacity: .82; margin-top: 3px; }
+    main { max-width: 760px; margin: 0 auto; padding: 14px 10px 24px; }
+    .panel { background: white; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 12px #0f172a0d; }
+    .intro { padding: 14px 16px 8px; }
+    .intro h2 { font-size: 16px; margin: 0 0 4px; }
+    .intro p { margin: 0; color: #64748b; font-size: 13px; }
+    iframe { display: block; width: 100%; height: calc(100dvh - 140px); min-height: 600px; border: 0; background: white; }
+    .fallback { padding: 14px 16px; text-align: center; font-size: 13px; color: #64748b; }
+    .fallback a { color: #0e7490; font-weight: 600; }
+    @media (max-width: 480px) {
+      main { padding: 10px 0 0; }
+      .panel { border-radius: 0; }
+      iframe { height: calc(100dvh - 104px); min-height: 620px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="head">
+      <div class="mark" aria-hidden="true">⏱</div>
+      <div><h1>Control Laboral</h1><div class="sub">Registro de horas extra y días dobles</div></div>
+    </div>
+  </header>
+  <main>
+    <section class="panel" aria-label="Formulario de registro">
+      <div class="intro">
+        <h2>Nuevo registro</h2>
+        <p>Completa el formulario como de costumbre.</p>
+      </div>
+      <iframe
+        src="https://docs.google.com/forms/d/e/1FAIpQLScZmBK4zZ_h5R1ihZz3nDoomPQld_EYVNsQP9C8mPw7X18guQ/viewform?embedded=true"
+        title="Formulario de Control Laboral"
+        loading="eager"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allow="clipboard-write">
+      </iframe>
+      <div class="fallback">¿No carga el formulario? <a href="https://docs.google.com/forms/d/e/1FAIpQLScZmBK4zZ_h5R1ihZz3nDoomPQld_EYVNsQP9C8mPw7X18guQ/viewform" target="_blank" rel="noopener">Abrirlo directamente</a>.</div>
+    </section>
+  </main>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>

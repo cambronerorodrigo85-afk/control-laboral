@@ -1,0 +1,20 @@
+CONTROL LABORAL — PWA
+
+Incluye una aplicación instalable que muestra tu Google Form dentro de una interfaz sencilla.
+Los envíos siguen llegando al mismo Google Forms y a la hoja de cálculo que ya tienes conectada.
+
+IMPORTANTE:
+- Una PWA necesita publicarse en una dirección HTTPS para poder instalarse.
+- El formulario requiere conexión a Internet y conserva las mismas reglas de Google Forms.
+- El modo sin conexión solo mantiene disponibles los archivos de la aplicación; no permite enviar el formulario sin Internet.
+
+PUBLICACIÓN SENCILLA CON GITHUB PAGES:
+1. Crea o inicia sesión en GitHub.
+2. Crea un repositorio nuevo llamado control-laboral.
+3. Sube todos los archivos y carpetas de este ZIP (index.html, manifest.webmanifest, sw.js e icons).
+4. En el repositorio, entra a Settings > Pages.
+5. En "Build and deployment", selecciona "Deploy from a branch", elige "main" y "/ (root)", y guarda.
+6. Espera a que GitHub genere la dirección HTTPS.
+7. Abre esa dirección en Chrome desde Android y usa el menú ⋮ > "Instalar aplicación" o "Agregar a pantalla principal".
+
+No cambies la URL del formulario dentro de index.html si quieres mantener el formulario actual.
